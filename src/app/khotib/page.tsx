@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import PageHero from "@/components/PageHero";
+import { jadwalKhotib } from "@/lib/khotib";
+
+export const metadata: Metadata = { title: "Jadwal Khotib Jum'at 2026" };
+
+const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+export default function KhotibPage() {
+  const perBulan = BULAN.map((nama, i) => ({
+    nama,
+    items: jadwalKhotib.filter((k) => Number(k.tanggal.slice(5, 7)) === i + 1),
+  }));
+
+  return (
+    <>
+      <PageHero title="Jadwal Khotib Jum'at 2026" subtitle="Daftar khotib sholat Jum'at Masjid Jami' Al-Hidayah sepanjang tahun 2026." />
+      <div className="mx-auto max-w-6xl px-4 py-14">
+        <p className="mb-8 rounded-xl border border-gold-300 bg-cream px-4 py-3 text-sm text-gold-600">
+          Jadwal dapat berubah sewaktu-waktu sesuai kebijakan pengurus DKM.
+        </p>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {perBulan.map((b) => (
+            <section key={b.nama} className="overflow-hidden rounded-2xl border border-primary-100 bg-white shadow-sm">
+              <h2 className="bg-primary-700 px-4 py-3 font-bold text-white">{b.nama} 2026</h2>
+              <ul className="divide-y divide-primary-100 text-sm">
+                {b.items.map((k) => (
+                  <li key={k.tanggal} className="flex gap-3 px-4 py-3">
+                    <span className="w-8 shrink-0 text-center text-lg font-bold text-gold-600">{Number(k.tanggal.slice(8))}</span>
+                    <span className="font-medium">{k.khotib}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}

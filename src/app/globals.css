@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/* Palet: Hijau (utama) + Putih, Emas lembut (sekunder), Krem & Teal (tersier) */
+@theme inline {
+  --color-primary-50: #effaf3;
+  --color-primary-100: #d8f3e1;
+  --color-primary-200: #b3e6c7;
+  --color-primary-300: #82d2a5;
+  --color-primary-400: #4fb880;
+  --color-primary-500: #2d9d65;
+  --color-primary-600: #1f7d50;
+  --color-primary-700: #196442;
+  --color-primary-800: #155036;
+  --color-primary-900: #0f3d29;
+  --color-primary-950: #082318;
+
+  --color-gold-300: #e6cf8a;
+  --color-gold-400: #d9b95b;
+  --color-gold-500: #c9a227;
+  --color-gold-600: #a8841c;
+
+  --color-cream: #faf7ee;
+  --color-teal-soft: #e3f1ef;
+
+  --color-ink: #1b2a22;
+  --color-muted: #5b6b62;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-arab: var(--font-amiri), serif;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #1b2a22;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+.pattern-islamic {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}

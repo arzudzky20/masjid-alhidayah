@@ -1,0 +1,163 @@
+import Image from "next/image";
+import Link from "next/link";
+import PrayerTimes from "@/components/PrayerTimes";
+import { fasilitas, kegiatanRutin, site } from "@/lib/site";
+import { berita, formatTanggal } from "@/lib/data";
+
+export default function Home() {
+  return (
+    <>
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-primary-900 text-white">
+        <Image
+          src="/masjid-depan.jpg"
+          alt="Tampak depan Masjid Jami' Al-Hidayah"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-linear-to-r from-primary-950/90 via-primary-900/75 to-primary-800/40" />
+        <div className="pattern-islamic absolute inset-0" />
+        <div className="relative mx-auto max-w-6xl px-4 py-24 md:py-36">
+          <p className="font-arab text-2xl text-gold-300">
+            بسم الله الرحمن الرحيم
+          </p>
+          <h1 className="mt-4 max-w-2xl text-4xl font-extrabold leading-tight md:text-5xl">
+            {site.name}
+          </h1>
+          <p className="mt-4 max-w-xl text-lg text-primary-100">
+            {site.tagline}. {site.address.short}.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/kegiatan"
+              className="rounded-full bg-gold-500 px-6 py-3 font-semibold text-primary-950 hover:bg-gold-400"
+            >
+              Lihat Kegiatan
+            </Link>
+            <Link
+              href="/profil"
+              className="rounded-full border border-white/40 px-6 py-3 font-semibold hover:bg-white/10"
+            >
+              Profil Masjid
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Placeholder jadwal sholat (fase 3) */}
+      <section className="relative z-10 mx-auto -mt-10 max-w-6xl px-4">
+        <div className="rounded-2xl border border-primary-100 bg-white p-6 shadow-lg">
+          <h2 className="mb-4 text-lg font-bold text-primary-800">
+            Jadwal Sholat Kota Depok
+          </h2>
+          <PrayerTimes />
+        </div>
+      </section>
+
+      {/* Kegiatan rutin */}
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <h2 className="text-2xl font-bold text-primary-800">Kegiatan Rutin</h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {kegiatanRutin.map((k) => (
+            <div
+              key={k.nama}
+              className="rounded-2xl border border-primary-100 bg-cream p-5"
+            >
+              <span className="rounded-full bg-primary-100 px-3 py-1 text-xs font-semibold text-primary-700">
+                {k.untuk}
+              </span>
+              <h3 className="mt-3 font-bold text-ink">{k.nama}</h3>
+              <p className="mt-1 text-sm text-muted">{k.hari}</p>
+              <p className="text-sm text-muted">{k.waktu}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Fasilitas */}
+      <section className="bg-teal-soft">
+        <div className="mx-auto max-w-6xl px-4 py-16">
+          <h2 className="text-2xl font-bold text-primary-800">Fasilitas</h2>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {fasilitas.map((f) => (
+              <li
+                key={f}
+                className="rounded-xl bg-white p-4 text-sm font-medium shadow-sm"
+              >
+                <span className="mr-2 text-gold-500">✦</span>
+                {f}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Berita terbaru */}
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <div className="flex items-end justify-between">
+          <h2 className="text-2xl font-bold text-primary-800">
+            Berita Terbaru
+          </h2>
+          <Link
+            href="/berita"
+            className="text-sm font-semibold text-primary-700 hover:underline"
+          >
+            Lihat semua →
+          </Link>
+        </div>
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
+          {berita.map((b) => (
+            <Link
+              key={b.slug}
+              href={`/berita/${b.slug}`}
+              className="rounded-2xl border border-primary-100 bg-white p-5 shadow-sm transition hover:shadow-md"
+            >
+              <span className="rounded-full bg-primary-100 px-3 py-1 text-xs font-semibold text-primary-700">
+                {b.kategori}
+              </span>
+              <h3 className="mt-3 font-bold">{b.judul}</h3>
+              <p className="mt-2 text-sm text-muted">{b.ringkasan}</p>
+              <p className="mt-3 text-xs text-muted">
+                {formatTanggal(b.tanggal)}
+              </p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Ajakan media sosial */}
+      <section className="bg-primary-900 text-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-12">
+          <div>
+            <h2 className="text-2xl font-bold">
+              Ikuti Kajian dan Kegiatan Kami
+            </h2>
+            <p className="mt-1 text-primary-100">
+              Tonton rekaman kajian dan dapatkan info terbaru.
+            </p>
+          </div>
+          <div className="flex gap-3">
+            <a
+              href={site.social.youtube}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full bg-gold-500 px-5 py-3 font-semibold text-primary-950 hover:bg-gold-400"
+            >
+              YouTube
+            </a>
+            <a
+              href={site.social.instagram}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full border border-white/40 px-5 py-3 font-semibold hover:bg-white/10"
+            >
+              Instagram
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
