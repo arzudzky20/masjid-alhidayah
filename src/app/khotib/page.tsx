@@ -15,7 +15,7 @@ export default function KhotibPage() {
   return (
     <>
       <PageHero title="Jadwal Khotib Jum'at 2026" subtitle="Daftar khotib sholat Jum'at Masjid Jami' Al-Hidayah sepanjang tahun 2026." />
-      <div className="mx-auto max-w-6xl px-4 py-14">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <p className="mb-8 rounded-xl border border-gold-300 bg-cream px-4 py-3 text-sm text-gold-600">
           Jadwal dapat berubah sewaktu-waktu sesuai kebijakan pengurus DKM.
         </p>

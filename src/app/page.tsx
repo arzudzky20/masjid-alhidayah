@@ -15,30 +15,30 @@ export default function Home() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-[35%_center] sm:object-center"
         />
-        <div className="absolute inset-0 bg-linear-to-r from-primary-950/90 via-primary-900/75 to-primary-800/40" />
+        <div className="absolute inset-0 bg-linear-to-b from-primary-950/85 via-primary-900/75 to-primary-900/80 sm:bg-linear-to-r sm:from-primary-950/90 sm:via-primary-900/75 sm:to-primary-800/40" />
         <div className="pattern-islamic absolute inset-0" />
-        <div className="relative mx-auto max-w-6xl px-4 py-24 md:py-36">
-          <p className="font-arab text-2xl text-gold-300">
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 sm:py-24 md:py-32 lg:py-40">
+          <p className="font-arab text-xl text-gold-300 sm:text-2xl">
             بسم الله الرحمن الرحيم
           </p>
-          <h1 className="mt-4 max-w-2xl text-4xl font-extrabold leading-tight md:text-5xl">
+          <h1 className="mt-3 max-w-2xl text-3xl font-extrabold leading-tight sm:mt-4 sm:text-4xl md:text-5xl lg:text-6xl">
             {site.name}
           </h1>
-          <p className="mt-4 max-w-xl text-lg text-primary-100">
+          <p className="mt-3 max-w-xl text-base text-primary-100 sm:mt-4 sm:text-lg">
             {site.tagline}. {site.address.short}.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
             <Link
               href="/kegiatan"
-              className="rounded-full bg-gold-500 px-6 py-3 font-semibold text-primary-950 hover:bg-gold-400"
+              className="rounded-full bg-gold-500 px-6 py-3 text-center font-semibold text-primary-950 hover:bg-gold-400"
             >
               Lihat Kegiatan
             </Link>
             <Link
               href="/profil"
-              className="rounded-full border border-white/40 px-6 py-3 font-semibold hover:bg-white/10"
+              className="rounded-full border border-white/40 px-6 py-3 text-center font-semibold hover:bg-white/10"
             >
               Profil Masjid
             </Link>
@@ -47,8 +47,8 @@ export default function Home() {
       </section>
 
       {/* Placeholder jadwal sholat (fase 3) */}
-      <section className="relative z-10 mx-auto -mt-10 max-w-6xl px-4">
-        <div className="rounded-2xl border border-primary-100 bg-white p-6 shadow-lg">
+      <section className="relative z-10 mx-auto -mt-8 max-w-6xl px-4 sm:px-6 lg:px-8 sm:-mt-10">
+        <div className="rounded-2xl border border-primary-100 bg-white p-4 shadow-lg sm:p-6">
           <h2 className="mb-4 text-lg font-bold text-primary-800">
             Jadwal Sholat Kota Depok
           </h2>
@@ -57,7 +57,7 @@ export default function Home() {
       </section>
 
       {/* Kegiatan rutin */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <h2 className="text-2xl font-bold text-primary-800">Kegiatan Rutin</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {kegiatanRutin.map((k) => (
@@ -78,7 +78,7 @@ export default function Home() {
 
       {/* Fasilitas */}
       <section className="bg-teal-soft">
-        <div className="mx-auto max-w-6xl px-4 py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <h2 className="text-2xl font-bold text-primary-800">Fasilitas</h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {fasilitas.map((f) => (
@@ -95,7 +95,7 @@ export default function Home() {
       </section>
 
       {/* Berita terbaru */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="flex items-end justify-between">
           <h2 className="text-2xl font-bold text-primary-800">
             Berita Terbaru
@@ -108,7 +108,7 @@ export default function Home() {
           </Link>
         </div>
         <div className="mt-6 grid gap-6 md:grid-cols-3">
-          {berita.map((b) => (
+          {berita.slice(0, 3).map((b) => (
             <Link
               key={b.slug}
               href={`/berita/${b.slug}`}
@@ -129,7 +129,7 @@ export default function Home() {
 
       {/* Ajakan media sosial */}
       <section className="bg-primary-900 text-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-12">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-12">
           <div>
             <h2 className="text-2xl font-bold">
               Ikuti Kajian dan Kegiatan Kami

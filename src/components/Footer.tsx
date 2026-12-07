@@ -5,7 +5,7 @@ import { nav, site } from "@/lib/site";
 export default function Footer() {
   return (
     <footer className="bg-primary-950 text-primary-100">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:px-8 py-12 md:grid-cols-3">
         <div>
           <span className="inline-block rounded-full bg-white p-2">
             <Image src="/logo-alhidayah.png" alt="Logo DKM Masjid Al-Hidayah" width={72} height={72} className="h-[72px] w-[72px] object-contain" />

@@ -9,7 +9,7 @@ export default function BeritaPage() {
   return (
     <>
       <PageHero title="Berita & Artikel" subtitle="Informasi dan tulisan seputar masjid dan hari besar Islam." />
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 py-14 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-6 px-4 sm:px-6 lg:px-8 py-10 sm:py-14 md:grid-cols-2 lg:grid-cols-3">
         {berita.map((b) => (
           <Link key={b.slug} href={`/berita/${b.slug}`}
             className="group overflow-hidden rounded-2xl border border-primary-100 bg-white shadow-sm transition hover:shadow-md">

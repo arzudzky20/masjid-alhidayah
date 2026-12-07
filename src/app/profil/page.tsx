@@ -19,7 +19,7 @@ export default function ProfilPage() {
     <>
       <PageHero title="Profil Masjid" subtitle={`${site.name}, ${site.address.short}`} />
 
-      <div className="mx-auto max-w-6xl space-y-14 px-4 py-14">
+      <div className="mx-auto max-w-6xl space-y-14 px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <p className="rounded-xl border border-gold-300 bg-cream px-4 py-3 text-sm text-gold-600">
           Catatan: narasi sejarah, visi, dan misi di bawah ini masih berupa draf dan akan diperbarui sesuai data resmi pengurus.
         </p>

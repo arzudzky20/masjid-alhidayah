@@ -8,7 +8,7 @@ export default function KegiatanPage() {
   return (
     <>
       <PageHero title="Kegiatan Masjid" subtitle="Kegiatan rutin yang terbuka untuk jama'ah." />
-      <div className="mx-auto max-w-6xl px-4 py-14">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <div className="grid gap-4 md:grid-cols-2">
           {kegiatanRutin.map((k) => (
             <article key={k.nama} className="rounded-2xl border border-primary-100 bg-cream p-6">

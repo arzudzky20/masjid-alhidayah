@@ -110,33 +110,35 @@ export default function PrayerTimes() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
         <div>
           <p className="text-sm font-medium text-primary-700">{tanggalMasehi}</p>
           <p className="text-sm text-gold-600">{hijriText(now, afterMaghrib)}</p>
         </div>
         {next && (
-          <div className="text-right">
+          <div className="rounded-xl bg-primary-50 px-4 py-2 sm:bg-transparent sm:p-0 sm:text-right">
             <p className="text-xs uppercase tracking-wide text-muted">Menuju {next.label}</p>
-            <p className="font-mono text-3xl font-bold text-primary-800" suppressHydrationWarning>
+            <p className="font-mono text-2xl font-bold text-primary-800 sm:text-3xl" suppressHydrationWarning>
               {fmtCountdown(next.at - nowMs)}
             </p>
           </div>
         )}
       </div>
 
-      <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
-        {SHOLAT.map((s) => {
+      <div className="mt-5 grid grid-cols-6 gap-2 sm:grid-cols-5 sm:gap-3">
+        {SHOLAT.map((s, idx) => {
           const active = next?.label === s.label;
           return (
             <div
               key={s.key}
               className={`rounded-xl border p-3 text-center ${
+                idx < 3 ? "col-span-2" : "col-span-3"
+              } sm:col-span-1 ${
                 active ? "border-primary-600 bg-primary-700 text-white" : "border-primary-100 bg-primary-50 text-ink"
               }`}
             >
               <p className={`text-xs font-medium ${active ? "text-gold-300" : "text-muted"}`}>{s.label}</p>
-              <p className="mt-1 text-xl font-bold">{today.j[s.key]}</p>
+              <p className="mt-1 text-lg font-bold sm:text-xl">{today.j[s.key]}</p>
             </div>
           );
         })}

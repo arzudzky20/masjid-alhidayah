@@ -9,7 +9,7 @@ export default function GaleriPage() {
   return (
     <>
       <PageHero title="Galeri" subtitle="Dokumentasi foto dan video kegiatan masjid." />
-      <div className="mx-auto max-w-6xl space-y-14 px-4 py-14">
+      <div className="mx-auto max-w-6xl space-y-14 px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <section>
           <h2 className="text-2xl font-bold text-primary-800">Foto</h2>
           <p className="mt-1 text-sm text-muted">Foto-foto asli akan dipasang setelah file diterima.</p>

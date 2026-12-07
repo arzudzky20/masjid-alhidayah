@@ -8,7 +8,7 @@ export default function KontakPage() {
   return (
     <>
       <PageHero title="Kontak & Lokasi" subtitle="Kunjungi dan ikuti kegiatan kami." />
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 md:grid-cols-2">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:px-8 py-10 sm:py-14 md:grid-cols-2">
         <div className="space-y-6">
           <div>
             <h2 className="text-xl font-bold text-primary-800">Alamat</h2>

@@ -1,42 +1,93 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { nav, site } from "@/lib/site";
 
 export default function Header() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  // Tutup menu saat pindah halaman
+  useEffect(() => setOpen(false), [pathname]);
+
+  // Kunci scroll saat menu terbuka
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [open]);
+
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+
   return (
-    <header className="sticky top-0 z-50 border-b border-primary-100 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <Link href="/" className="flex items-center gap-3">
-          <Image src="/logo-alhidayah.png" alt="Logo DKM Masjid Al-Hidayah" width={48} height={48} className="h-12 w-12 object-contain" priority />
-          <span className="leading-tight">
-            <span className="block text-sm font-bold text-primary-800">{site.name}</span>
-            <span className="block text-xs text-muted">Pondok Cina, Depok</span>
+    <header className="sticky top-0 z-50 border-b border-primary-100 bg-white/95 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
+        <Link href="/" className="flex min-w-0 items-center gap-3">
+          <Image
+            src="/logo-alhidayah.png"
+            alt="Logo DKM Masjid Al-Hidayah"
+            width={48}
+            height={48}
+            className="h-10 w-10 shrink-0 object-contain sm:h-12 sm:w-12"
+            priority
+          />
+          <span className="min-w-0 leading-tight">
+            <span className="block truncate text-sm font-bold text-primary-800 sm:text-base">{site.name}</span>
+            <span className="block truncate text-xs text-muted">Pondok Cina, Depok</span>
           </span>
         </Link>
-        <nav className="hidden gap-1 lg:flex">
+
+        {/* Desktop */}
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Navigasi utama">
           {nav.map((n) => (
             <Link
               key={n.href}
               href={n.href}
-              className="rounded-full px-3 py-2 text-sm font-medium text-ink transition hover:bg-primary-50 hover:text-primary-700"
+              aria-current={isActive(n.href) ? "page" : undefined}
+              className={`rounded-full px-3 py-2 text-sm font-medium transition ${
+                isActive(n.href) ? "bg-primary-700 text-white" : "text-ink hover:bg-primary-50 hover:text-primary-700"
+              }`}
             >
               {n.label}
             </Link>
           ))}
         </nav>
-        <details className="relative lg:hidden">
-          <summary className="cursor-pointer list-none rounded-lg border border-primary-200 px-3 py-2 text-sm font-medium text-primary-700">
-            Menu
-          </summary>
-          <div className="absolute right-0 mt-2 w-52 rounded-xl border border-primary-100 bg-white p-2 shadow-lg">
+
+        {/* Mobile & tablet */}
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="menu-mobile"
+          aria-label={open ? "Tutup menu" : "Buka menu"}
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-primary-200 text-primary-700 lg:hidden"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+          </svg>
+        </button>
+      </div>
+
+      {open && (
+        <div id="menu-mobile" className="fixed inset-x-0 bottom-0 top-[61px] overflow-y-auto bg-white lg:hidden sm:top-[69px]">
+          <nav className="mx-auto max-w-6xl space-y-1 px-4 py-4 sm:px-6" aria-label="Navigasi seluler">
             {nav.map((n) => (
-              <Link key={n.href} href={n.href} className="block rounded-lg px-3 py-2 text-sm hover:bg-primary-50">
+              <Link
+                key={n.href}
+                href={n.href}
+                aria-current={isActive(n.href) ? "page" : undefined}
+                className={`block rounded-xl px-4 py-3.5 text-base font-medium ${
+                  isActive(n.href) ? "bg-primary-700 text-white" : "text-ink hover:bg-primary-50"
+                }`}
+              >
                 {n.label}
               </Link>
             ))}
-          </div>
-        </details>
-      </div>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
