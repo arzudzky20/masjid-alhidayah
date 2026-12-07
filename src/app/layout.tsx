@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Amiri } from "next/font/google";
+import { Amiri, Plus_Jakarta_Sans } from "next/font/google";
+import { Footer, Header } from "@/components";
+import { site } from "@/data";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import { site } from "@/lib/site";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -24,10 +23,17 @@ export const metadata: Metadata = {
   description: `Website resmi ${site.name}, ${site.address.short}. Jadwal sholat, kegiatan, kajian, dan informasi masjid.`,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="id" className={`${jakarta.variable} ${amiri.variable} antialiased`}>
-      <body className="min-h-screen flex flex-col">
+    <html
+      lang="id"
+      className={`${jakarta.variable} ${amiri.variable} antialiased`}
+    >
+      <body className="flex min-h-screen flex-col">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

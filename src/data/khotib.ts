@@ -1,6 +1,21 @@
 export type Khotib = { tanggal: string; khotib: string };
 
-// Sumber: Jadwal Petugas Sholat Jum'at DKM Masjid Al-Hidayah Pondok Cina Depok, Tahun 2026 (kolom Khotib & Imam).
+export const BULAN_ID = [
+  "Januari",
+  "Februari",
+  "Maret",
+  "April",
+  "Mei",
+  "Juni",
+  "Juli",
+  "Agustus",
+  "September",
+  "Oktober",
+  "November",
+  "Desember",
+];
+
+// Sumber: Jadwal Petugas Sholat Jum'at DKM Masjid Al-Hidayah Pondok Cina Depok, Tahun 2026.
 export const jadwalKhotib: Khotib[] = [
   { tanggal: "2026-01-02", khotib: "Ust. Abdurrahman Zawawi" },
   { tanggal: "2026-01-09", khotib: "KH. Wahyudin" },
