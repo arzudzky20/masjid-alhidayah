@@ -16,11 +16,44 @@ const amiri = Amiri({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  applicationName: site.name,
   title: {
-    default: `${site.name} | Depok`,
+    default: site.name,
     template: `%s | ${site.name}`,
   },
-  description: `Website resmi ${site.name}, ${site.address.short}. Jadwal sholat, kegiatan, kajian, dan informasi masjid.`,
+  description: site.description,
+  keywords: [
+    "Masjid Jami' Al-Hidayah",
+    "masjid Pondok Cina",
+    "masjid Depok",
+    "jadwal sholat Depok",
+    "kajian Depok",
+    "TPA Hidayatul Aulia",
+    "RISALAH",
+  ],
+  authors: [{ name: site.name }],
+  creator: site.name,
+  publisher: site.name,
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    url: site.url,
+    siteName: site.name,
+    title: site.name,
+    description: site.description,
+    images: [{ url: site.heroImage, alt: `Tampak depan ${site.name}` }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.name,
+    description: site.description,
+    images: [site.heroImage],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
@@ -34,8 +67,15 @@ export default function RootLayout({
       className={`${jakarta.variable} ${amiri.variable} antialiased`}
     >
       <body className="flex min-h-screen flex-col">
+        {/* Skip to content untuk navigasi keyboard & screen reader */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-white focus:text-primary-900 focus:rounded focus:border focus:border-primary-700"
+        >
+          Lompat ke konten utama
+        </a>
         <Header />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1" id="main-content">{children}</main>
         <Footer />
       </body>
     </html>

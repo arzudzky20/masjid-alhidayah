@@ -9,7 +9,7 @@ export type Berita = {
   sumber?: { nama: string; url: string };
 };
 
-export const berita: Berita[] = [
+const daftarBerita: Berita[] = [
   {
     slug: "maulid-nabi-1448h-masjid-jami-al-hidayah-pondok-cina",
     judul: "Peringatan Maulid Nabi di Masjid Jami' Al-Hidayah Pondok Cina",
@@ -62,15 +62,39 @@ export const berita: Berita[] = [
   },
 ];
 
+/** Selalu tampilkan berita terbaru lebih dahulu, apa pun urutan penulisannya. */
+export const berita: Berita[] = [...daftarBerita].sort((a, b) =>
+  b.tanggal.localeCompare(a.tanggal),
+);
+
+export function getBerita(slug: string) {
+  return berita.find((item) => item.slug === slug);
+}
+
 export type GaleriItem = {
   id: number;
   judul: string;
   kategori: string;
-  src?: string;
+  src: string;
 };
 
-export const galeri: GaleriItem[] = Array.from({ length: 12 }, (_, i) => ({
-  id: i + 1,
-  judul: `Foto Kegiatan ${i + 1}`,
-  kategori: ["Masjid", "Kajian", "Remaja", "Kegiatan"][i % 4],
-}));
+export const galeri: GaleriItem[] = [
+  {
+    id: 1,
+    judul: "Tampak depan Masjid Jami' Al-Hidayah",
+    kategori: "Masjid",
+    src: "/masjid/depan.jpg",
+  },
+  {
+    id: 2,
+    judul: "Peringatan Maulid Nabi 1448 H",
+    kategori: "Kegiatan",
+    src: "/berita/maulid-1448h.jpg",
+  },
+  {
+    id: 3,
+    judul: "Peringatan Maulid Nabi 1447 H",
+    kategori: "Kegiatan",
+    src: "/berita/maulid-1447h.jpg",
+  },
+];

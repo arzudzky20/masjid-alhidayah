@@ -4,8 +4,14 @@ import Link from "next/link";
 import { PageHero } from "@/components";
 import { berita } from "@/data";
 import { formatTanggal } from "@/lib/date";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "Berita & Artikel" };
+export const metadata: Metadata = createPageMetadata({
+  title: "Berita & Artikel",
+  path: "/berita",
+  description:
+    "Informasi dan tulisan seputar Masjid Jami' Al-Hidayah, kegiatan jama'ah, dan hari besar Islam.",
+});
 
 export default function BeritaPage() {
   return (

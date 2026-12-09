@@ -1,5 +1,8 @@
 export type Khotib = { tanggal: string; khotib: string };
 
+/** Ubah satu nilai ini saat jadwal tahun berikutnya diterbitkan. */
+export const TAHUN_KHOTIB = 2026;
+
 export const BULAN_ID = [
   "Januari",
   "Februari",

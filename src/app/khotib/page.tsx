@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components";
-import { BULAN_ID, jadwalKhotib } from "@/data";
+import { BULAN_ID, TAHUN_KHOTIB, jadwalKhotib } from "@/data";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "Jadwal Khotib Jum'at 2026" };
+export const metadata: Metadata = createPageMetadata({
+  title: `Jadwal Khotib Jum'at ${TAHUN_KHOTIB}`,
+  path: "/khotib",
+  description: `Daftar khotib sholat Jum'at Masjid Jami' Al-Hidayah sepanjang tahun ${TAHUN_KHOTIB}.`,
+});
 
 export default function KhotibPage() {
   const perBulan = BULAN_ID.map((nama, i) => ({
@@ -10,13 +15,13 @@ export default function KhotibPage() {
     items: jadwalKhotib.filter(
       (k) => Number(k.tanggal.slice(5, 7)) === i + 1,
     ),
-  }));
+  })).filter((bulan) => bulan.items.length > 0);
 
   return (
     <>
       <PageHero
-        title="Jadwal Khotib Jum'at 2026"
-        subtitle="Daftar khotib sholat Jum'at Masjid Jami' Al-Hidayah sepanjang tahun 2026."
+        title={`Jadwal Khotib Jum'at ${TAHUN_KHOTIB}`}
+        subtitle={`Daftar khotib sholat Jum'at Masjid Jami' Al-Hidayah sepanjang tahun ${TAHUN_KHOTIB}.`}
       />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <p className="mb-8 rounded-xl border border-gold-300 bg-cream px-4 py-3 text-sm text-gold-600">
@@ -29,7 +34,7 @@ export default function KhotibPage() {
               className="overflow-hidden rounded-2xl border border-primary-100 bg-white shadow-sm"
             >
               <h2 className="bg-primary-700 px-4 py-3 font-bold text-white">
-                {b.nama} 2026
+                {b.nama} {TAHUN_KHOTIB}
               </h2>
               <ul className="divide-y divide-primary-100 text-sm">
                 {b.items.map((k) => (

@@ -3,8 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components";
-import { berita } from "@/data";
+import { berita, getBerita } from "@/data";
 import { formatTanggal } from "@/lib/date";
+import { createPageMetadata } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return berita.map((b) => ({ slug: b.slug }));
@@ -16,8 +17,16 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const b = berita.find((x) => x.slug === slug);
-  return { title: b?.judul ?? "Berita", description: b?.ringkasan };
+  const b = getBerita(slug);
+  if (!b) return { title: "Berita tidak ditemukan" };
+
+  return createPageMetadata({
+    title: b.judul,
+    path: `/berita/${b.slug}`,
+    description: b.ringkasan,
+    image: b.gambar?.[0]?.src,
+    type: "article",
+  });
 }
 
 export default async function BeritaDetail({
@@ -26,7 +35,7 @@ export default async function BeritaDetail({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const b = berita.find((x) => x.slug === slug);
+  const b = getBerita(slug);
   if (!b) notFound();
 
   const cover = b.gambar?.[0];

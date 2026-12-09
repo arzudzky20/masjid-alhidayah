@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero } from "@/components";
-import { jadwalMingguan, kegiatanRutin } from "@/data";
+import { formatHari, jadwalMingguan, kegiatanRutin } from "@/data";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "Kegiatan" };
+export const metadata: Metadata = createPageMetadata({
+  title: "Kegiatan",
+  path: "/kegiatan",
+  description:
+    "Jadwal kegiatan mingguan, TPA Hidayatul Aulia, majelis ta'lim, dan pembinaan remaja RISALAH di Masjid Jami' Al-Hidayah.",
+});
 
 export default function KegiatanPage() {
   const unitBerlogo = kegiatanRutin.filter((k) => k.logo);
@@ -59,7 +65,7 @@ export default function KegiatanPage() {
                       <dt className="inline font-semibold text-primary-800">
                         Hari:{" "}
                       </dt>
-                      <dd className="inline text-ink">{k.hari}</dd>
+                      <dd className="inline text-ink">{formatHari(k.hari)}</dd>
                     </div>
                     <div>
                       <dt className="inline font-semibold text-primary-800">
@@ -93,7 +99,7 @@ export default function KegiatanPage() {
                     <dt className="inline font-semibold text-primary-800">
                       Hari:{" "}
                     </dt>
-                    <dd className="inline text-muted">{k.hari}</dd>
+                    <dd className="inline text-muted">{formatHari(k.hari)}</dd>
                   </div>
                   <div>
                     <dt className="inline font-semibold text-primary-800">

@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PrayerTimes } from "@/components";
-import { berita, fasilitas, kegiatanRutin, site } from "@/data";
+import { berita, fasilitas, formatHari, kegiatanRutin, site } from "@/data";
 import { formatTanggal } from "@/lib/date";
+import { createPageMetadata } from "@/lib/metadata";
+
+export const metadata: Metadata = createPageMetadata({
+  title: site.name,
+  path: "/",
+  description: site.description,
+});
 
 export default function Home() {
   return (
@@ -18,7 +26,7 @@ export default function Home() {
           className="object-cover object-[35%_center] sm:object-center"
         />
         <div className="absolute inset-0 bg-linear-to-b from-primary-950/85 via-primary-900/75 to-primary-900/80 sm:bg-linear-to-r sm:from-primary-950/90 sm:via-primary-900/75 sm:to-primary-800/40" />
-        <div className="pattern-islamic absolute inset-0" />
+        <div className="pattern-islamic absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 md:py-32 lg:px-8 lg:py-40">
           <p className="font-arab text-xl text-gold-300 sm:text-2xl">
             بسم الله الرحمن الرحيم
@@ -47,7 +55,7 @@ export default function Home() {
       </section>
 
       {/* Jadwal sholat */}
-      <section className="relative z-10 mx-auto -mt-8 max-w-6xl px-4 sm:-mt-10 sm:px-6 lg:px-8">
+      <section className="relative z-10 mx-auto -mt-6 sm:-mt-10 max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-primary-100 bg-white p-4 shadow-lg sm:p-6">
           <h2 className="mb-4 text-lg font-bold text-primary-800">
             Jadwal Sholat Kota Depok
@@ -91,7 +99,7 @@ export default function Home() {
                 <h3 className="mt-2.5 font-bold leading-snug text-ink">
                   {k.nama}
                 </h3>
-                <p className="mt-1 text-sm text-muted">{k.hari}</p>
+                <p className="mt-1 text-sm text-muted">{formatHari(k.hari)}</p>
                 <p className="text-sm font-medium text-primary-700">
                   {k.waktu}
                 </p>

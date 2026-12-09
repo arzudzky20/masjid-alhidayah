@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero } from "@/components";
 import { fasilitas, pengurus, profil, site } from "@/data";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "Profil" };
+export const metadata: Metadata = createPageMetadata({
+  title: "Profil",
+  path: "/profil",
+  description:
+    "Sejarah, visi, misi, fasilitas, dan struktur pengurus Masjid Jami' Al-Hidayah, Pondok Cina, Depok.",
+});
 
 export default function ProfilPage() {
   return (

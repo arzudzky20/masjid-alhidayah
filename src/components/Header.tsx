@@ -18,6 +18,15 @@ export default function Header() {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenOnPath(null);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
@@ -91,7 +100,7 @@ export default function Header() {
       {open && (
         <div
           id="menu-mobile"
-          className="fixed inset-x-0 bottom-0 top-[61px] overflow-y-auto bg-white sm:top-[69px] lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-full overflow-y-auto bg-white sm:top-full lg:hidden"
         >
           <nav
             className="mx-auto max-w-6xl space-y-1 px-4 py-4 sm:px-6"

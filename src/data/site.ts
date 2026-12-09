@@ -1,7 +1,9 @@
 export const site = {
   name: "Masjid Jami' Al-Hidayah",
-  domain: "alhidayah-kapuk.id",
+  url: "https://alhidayah-kapuk.id",
   tagline: "Memakmurkan masjid, menyinari umat",
+  description:
+    "Website resmi Masjid Jami' Al-Hidayah, Pondok Cina, Beji, Kota Depok. Jadwal sholat, kegiatan, kajian, berita, dan informasi masjid.",
   logo: "/logo/masjid.png",
   heroImage: "/masjid/depan.jpg",
   address: {

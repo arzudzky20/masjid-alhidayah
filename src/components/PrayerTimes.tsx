@@ -41,7 +41,7 @@ export default function PrayerTimes() {
   const [now, setNow] = useState<Date | null>(null);
   const [today, setToday] = useState<{ iso: string; j: Jadwal } | null>(null);
   const [tomorrow, setTomorrow] = useState<{ iso: string; j: Jadwal } | null>(null);
-  const [error, setError] = useState(false);
+  const [errorIso, setErrorIso] = useState<string | null>(null);
 
   useEffect(() => {
     const tick = () => setNow(new Date());
@@ -63,28 +63,30 @@ export default function PrayerTimes() {
       const j = await fetchJadwal(iso);
       if (!alive) return;
       if (!j) {
-        setError(true);
+        setErrorIso(iso);
         return;
       }
-      setError(false);
+      setErrorIso(null);
       setToday({ iso, j });
       const nIso = nextDayIso(iso);
       const nj = await fetchJadwal(nIso);
-      if (alive && nj) setTomorrow({ iso: nIso, j: nj });
+      if (alive) {
+        setTomorrow(nj ? { iso: nIso, j: nj } : null);
+      }
     })();
     return () => {
       alive = false;
     };
   }, [iso]);
 
-  if (error) {
+  if (iso && errorIso === iso) {
     return (
       <p className="text-sm text-red-600">
         Jadwal sholat sementara tidak dapat dimuat. Silakan muat ulang halaman.
       </p>
     );
   }
-  if (!now || !today || !p) {
+  if (!now || !today || today.iso !== iso || !p) {
     return (
       <div
         className="h-32 animate-pulse rounded-xl bg-primary-50"
@@ -94,6 +96,8 @@ export default function PrayerTimes() {
   }
 
   const nowMs = now.getTime();
+  const besokIso = nextDayIso(today.iso);
+  const besok = tomorrow?.iso === besokIso ? tomorrow : null;
   let next: { label: string; at: number } | null = null;
   for (const s of SHOLAT) {
     const at = wibEpoch(today.iso, today.j[s.key]);
@@ -102,8 +106,8 @@ export default function PrayerTimes() {
       break;
     }
   }
-  if (!next && tomorrow) {
-    next = { label: "Subuh", at: wibEpoch(tomorrow.iso, tomorrow.j.subuh) };
+  if (!next && besok) {
+    next = { label: "Subuh", at: wibEpoch(besok.iso, besok.j.subuh) };
   }
 
   const afterMaghrib = nowMs >= wibEpoch(today.iso, today.j.maghrib);

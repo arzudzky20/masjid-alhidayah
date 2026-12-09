@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components";
 import { site } from "@/data";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "Kontak" };
+export const metadata: Metadata = createPageMetadata({
+  title: "Kontak & Lokasi",
+  path: "/kontak",
+  description: `Alamat, lokasi, dan media sosial resmi ${site.name}, ${site.address.short}.`,
+});
 
 export default function KontakPage() {
   return (
@@ -61,6 +66,8 @@ export default function KontakPage() {
             className="h-80 w-full md:h-full md:min-h-96"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
+            sandbox="allow-same-origin allow-scripts"
+            allow="geolocation"
           />
         </div>
       </div>
