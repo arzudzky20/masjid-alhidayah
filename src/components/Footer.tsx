@@ -16,12 +16,12 @@ export default function Footer() {
               className="h-[72px] w-[72px] object-contain"
             />
           </span>
-          <h3 className="mt-3 text-lg font-bold text-white">{site.name}</h3>
+          <p className="mt-3 text-lg font-bold text-white">{site.name}</p>
           <p className="mt-2 text-sm text-primary-200">{site.tagline}</p>
           <p className="mt-4 text-sm">{site.address.full}</p>
         </div>
         <div>
-          <h4 className="font-semibold text-gold-300">Menu</h4>
+          <h2 className="font-semibold text-gold-300">Menu</h2>
           <ul className="mt-3 space-y-2 text-sm">
             {nav.map((n) => (
               <li key={n.href}>
@@ -33,7 +33,7 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <h4 className="font-semibold text-gold-300">Ikuti Kami</h4>
+          <h2 className="font-semibold text-gold-300">Ikuti Kami</h2>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
               <a

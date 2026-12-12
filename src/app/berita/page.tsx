@@ -21,7 +21,7 @@ export default function BeritaPage() {
         subtitle="Informasi dan tulisan seputar masjid dan hari besar Islam."
       />
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:px-6 sm:py-14 md:grid-cols-2 lg:grid-cols-3 lg:px-8">
-        {berita.map((b) => {
+        {berita.map((b, index) => {
           const cover = b.gambar?.[0];
           return (
             <Link
@@ -35,6 +35,8 @@ export default function BeritaPage() {
                     src={cover.src}
                     alt={cover.alt}
                     fill
+                    loading={index === 0 ? "eager" : undefined}
+                    fetchPriority={index === 0 ? "high" : undefined}
                     className="object-cover"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   />

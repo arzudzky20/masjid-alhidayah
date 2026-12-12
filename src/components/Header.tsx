@@ -27,6 +27,18 @@ export default function Header() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
+  // Tutup menu saat layar melebar ke desktop agar body tidak tetap terkunci.
+  useEffect(() => {
+    if (!open) return;
+    const media = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => {
+      if (media.matches) setOpenOnPath(null);
+    };
+    closeOnDesktop();
+    media.addEventListener("change", closeOnDesktop);
+    return () => media.removeEventListener("change", closeOnDesktop);
+  }, [open]);
+
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
@@ -40,7 +52,7 @@ export default function Header() {
             width={48}
             height={48}
             className="h-10 w-10 shrink-0 object-contain sm:h-12 sm:w-12"
-            priority
+            loading="eager"
           />
           <span className="min-w-0 leading-tight">
             <span className="block truncate text-sm font-bold text-primary-800 sm:text-base">
@@ -100,7 +112,7 @@ export default function Header() {
       {open && (
         <div
           id="menu-mobile"
-          className="fixed inset-x-0 bottom-0 top-full overflow-y-auto bg-white sm:top-full lg:hidden"
+          className="absolute inset-x-0 top-full h-[calc(100dvh-100%)] overflow-y-auto border-t border-primary-100 bg-white shadow-lg lg:hidden"
         >
           <nav
             className="mx-auto max-w-6xl space-y-1 px-4 py-4 sm:px-6"

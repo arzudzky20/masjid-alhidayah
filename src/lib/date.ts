@@ -8,6 +8,24 @@ const tanggalFormatter = new Intl.DateTimeFormat("id-ID", {
   timeZone: "Asia/Jakarta",
 });
 
+const wibFormatter = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Jakarta",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hourCycle: "h23",
+});
+
+const hijriFormatter = new Intl.DateTimeFormat("id-ID-u-ca-islamic-umalqura", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Asia/Jakarta",
+});
+
 export function formatTanggal(iso: string) {
   return tanggalFormatter.format(new Date(`${iso}T12:00:00+07:00`));
 }
@@ -33,16 +51,7 @@ export function isValidIsoDate(iso: string) {
 }
 
 export function wibParts(d: Date) {
-  const p = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Jakarta",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hourCycle: "h23",
-  }).formatToParts(d);
+  const p = wibFormatter.formatToParts(d);
   const g = (t: string) => Number(p.find((x) => x.type === t)!.value);
   return {
     y: g("year"),
@@ -74,14 +83,5 @@ export function fmtCountdown(ms: number) {
 
 export function hijriText(now: Date, afterMaghrib: boolean) {
   const d = afterMaghrib ? new Date(now.getTime() + 86_400_000) : now;
-  return (
-    new Intl.DateTimeFormat("id-ID-u-ca-islamic-umalqura", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-      timeZone: "Asia/Jakarta",
-    })
-      .format(d)
-      .replace(/ H$/, "") + " H"
-  );
+  return hijriFormatter.format(d).replace(/ H$/, "") + " H";
 }

@@ -6,7 +6,7 @@ export default function ErrorPage({
   error,
   retry,
 }: {
-  error: unknown;
+  error: Error & { digest?: string };
   retry: () => void;
 }) {
   useEffect(() => {
@@ -27,7 +27,7 @@ export default function ErrorPage({
       </p>
       <button
         type="button"
-        onClick={() => retry()}
+        onClick={retry}
         className="mt-7 rounded-full bg-primary-700 px-6 py-3 font-semibold text-white hover:bg-primary-800"
       >
         Coba Lagi

@@ -4,11 +4,16 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "predev": "npm run sync:galeri -- --optional",
     "build": "next build",
+    "prebuild": "npm run sync:galeri -- --optional",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "check": "npm run lint && npm run typecheck && npm run build"
+    "check": "npm run lint && npm run typecheck && npm run build",
+    "sync:galeri": "tsx scripts/sync-galeri.ts",
+    "sync:galeri:clean": "tsx scripts/sync-galeri.ts --clean",
+    "sync:galeri:strict": "tsx scripts/sync-galeri.ts --strict"
   },
   "engines": {
     "node": ">=20.9.0"
@@ -25,7 +30,10 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "googleapis": "^191.0.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

@@ -1,5 +1,23 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV === "development";
+
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  // React uses eval() in development for debugging features (e.g. callstack
+  // reconstruction). It is never used in production, so only allow it in dev.
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  // Next.js dev server uses a WebSocket for HMR.
+  `connect-src 'self' https://api.myquran.com${isDev ? " ws: wss:" : ""}`,
+  "frame-src 'self' https://www.google.com https://maps.google.com",
+  "frame-ancestors 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+].join("; ");
+
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
@@ -10,16 +28,7 @@ const securityHeaders = [
   },
   {
     key: "Content-Security-Policy",
-    value:
-      "default-src 'self'; " +
-      "script-src 'self' 'unsafe-inline'; " +
-      "style-src 'self' 'unsafe-inline'; " +
-      "img-src 'self' data: blob:; " +
-      "font-src 'self'; " +
-      "connect-src 'self' https://api.myquran.com; " +
-      "frame-src 'self' https://www.google.com https://maps.google.com; " +
-      "object-src 'none'; " +
-      "base-uri 'self';",
+    value: contentSecurityPolicy,
   },
 ];
 

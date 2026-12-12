@@ -70,31 +70,3 @@ export const berita: Berita[] = [...daftarBerita].sort((a, b) =>
 export function getBerita(slug: string) {
   return berita.find((item) => item.slug === slug);
 }
-
-export type GaleriItem = {
-  id: number;
-  judul: string;
-  kategori: string;
-  src: string;
-};
-
-export const galeri: GaleriItem[] = [
-  {
-    id: 1,
-    judul: "Tampak depan Masjid Jami' Al-Hidayah",
-    kategori: "Masjid",
-    src: "/masjid/depan.jpg",
-  },
-  {
-    id: 2,
-    judul: "Peringatan Maulid Nabi 1448 H",
-    kategori: "Kegiatan",
-    src: "/berita/maulid-1448h.jpg",
-  },
-  {
-    id: 3,
-    judul: "Peringatan Maulid Nabi 1447 H",
-    kategori: "Kegiatan",
-    src: "/berita/maulid-1447h.jpg",
-  },
-];

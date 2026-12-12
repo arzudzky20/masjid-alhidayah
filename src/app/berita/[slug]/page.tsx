@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { PageHero } from "@/components";
 import { berita, getBerita } from "@/data";
 import { formatTanggal } from "@/lib/date";
@@ -29,7 +30,19 @@ export async function generateMetadata({
   });
 }
 
-export default async function BeritaDetail({
+export default function BeritaDetail({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<BeritaDetailSkeleton />}>
+      <BeritaDetailContent params={params} />
+    </Suspense>
+  );
+}
+
+async function BeritaDetailContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -55,7 +68,7 @@ export default async function BeritaDetail({
                 src={cover.src}
                 alt={cover.alt}
                 fill
-                priority
+                preload
                 className="rounded-2xl object-cover"
                 sizes="(max-width: 768px) 100vw, 768px"
               />
@@ -109,5 +122,21 @@ export default async function BeritaDetail({
         </Link>
       </article>
     </>
+  );
+}
+
+function BeritaDetailSkeleton() {
+  return (
+    <div role="status" aria-label="Memuat berita">
+      <PageHero title="Berita" subtitle="Memuat berita..." />
+      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <div className="h-72 animate-pulse rounded-2xl bg-primary-50 sm:h-96" />
+        <div className="mt-6 space-y-3">
+          <div className="h-4 w-full animate-pulse rounded bg-primary-50" />
+          <div className="h-4 w-11/12 animate-pulse rounded bg-primary-50" />
+          <div className="h-4 w-4/5 animate-pulse rounded bg-primary-50" />
+        </div>
+      </div>
+    </div>
   );
 }

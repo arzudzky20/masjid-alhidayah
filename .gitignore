@@ -32,6 +32,11 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# Google Drive gallery sync
+/google-drive-credentials.json
+/google-drive-credentials*.json
 
 # vercel
 .vercel

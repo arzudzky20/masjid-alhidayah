@@ -21,7 +21,7 @@ export default function Home() {
           src={site.heroImage}
           alt={`Tampak depan ${site.name}`}
           fill
-          priority
+          preload
           sizes="100vw"
           className="object-cover object-[35%_center] sm:object-center"
         />

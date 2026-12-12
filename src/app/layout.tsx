@@ -75,7 +75,9 @@ export default function RootLayout({
           Lompat ke konten utama
         </a>
         <Header />
-        <main className="flex-1" id="main-content">{children}</main>
+        <main className="flex-1" id="main-content">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>
